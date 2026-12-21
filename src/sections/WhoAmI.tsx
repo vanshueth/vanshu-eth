@@ -2,8 +2,8 @@ import { motion } from 'framer-motion';
 import cutout from '@/assets/vanshika_laptop_cutout.webp';
 
 const stats = [
-  { value: '7.0k', label: 'followers' },
-  { value: '11M+', label: 'impressions' },
+  { value: '10k', label: 'followers' },
+  { value: '19M+', label: 'impressions' },
 ];
 
 export default function WhoAmI() {
