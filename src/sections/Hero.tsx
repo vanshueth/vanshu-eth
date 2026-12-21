@@ -85,7 +85,7 @@ export default function Hero() {
       <div className="overflow-hidden border-y-2 border-black bg-pink-brand py-3">
         <div className="flex w-full items-center justify-center">
           <span className="whitespace-nowrap font-display text-lg tracking-wide text-black">
-            Your brand beed to tell a story &amp; i can make it happen
+            Your brand needs to tell a story &amp; i can make it happen
           </span>
         </div>
       </div>
