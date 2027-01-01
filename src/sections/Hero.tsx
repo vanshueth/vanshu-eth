@@ -92,7 +92,7 @@ export default function Hero() {
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-neutral-200 sm:text-base">
             I write, shoot and edit videos and tweets that get your project real visibility. 9 brand
-            videos, 208K+ views.
+            videos, 216K+ views.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <a

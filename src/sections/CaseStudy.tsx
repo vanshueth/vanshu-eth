@@ -11,20 +11,20 @@ import flap from '@/assets/brands/flapdotsh.webp';
 import bullpen from '@/assets/brands/bullpen.webp';
 
 const videos = [
-  { client: 'Cake Wallet', logo: cakeWallet, note: 'wallet promo', views: '27.3K', engagement: '419' },
-  { client: 'Fhenix Vault', logo: fhenix, note: 'vibe coded using fhenix coFHE tech and claude', views: '15.2K', engagement: '297' },
-  { client: 'Tangem Ring', logo: tangem, note: 'hardware wallet', views: '11.4K', engagement: '211' },
-  { client: 'Fhenix Unboxing', logo: fhenix, note: 'merch unboxing video', views: '10.5K', engagement: '240' },
-  { client: 'Base App', logo: base, note: 'how base is an all in one app', views: '9.6K', engagement: '228' },
-  { client: 'Flap.sh', logo: flap, note: 'how memecoin pairing and dividend mechanics work on flap', views: '10.7K', engagement: '237' },
-  { client: 'Fluton', logo: fluton, note: 'brand promo', views: '8.7K', engagement: '201' },
-  { client: 'Bullpen', logo: bullpen, note: 'how to get eligible for the $ANSEM airdrop', views: '85.5K', engagement: '448' },
-  { client: 'Polymarket', logo: polymarket, note: 'polymarket airdrop unboxing', views: '29.9K', engagement: '339' },
+  { client: 'Cake Wallet', logo: cakeWallet, note: 'wallet promo', views: '27.6K', engagement: '414' },
+  { client: 'Fhenix Vault', logo: fhenix, note: 'vibe coded using fhenix coFHE tech and claude', views: '15.6K', engagement: '289' },
+  { client: 'Tangem Ring', logo: tangem, note: 'hardware wallet', views: '12.6K', engagement: '205' },
+  { client: 'Fhenix Unboxing', logo: fhenix, note: 'merch unboxing video', views: '11.4K', engagement: '239' },
+  { client: 'Base App', logo: base, note: 'how base is an all in one app', views: '10.4K', engagement: '227' },
+  { client: 'Flap.sh', logo: flap, note: 'how memecoin pairing and dividend mechanics work on flap', views: '13.1K', engagement: '261' },
+  { client: 'Fluton', logo: fluton, note: 'brand promo', views: '8,950', engagement: '200' },
+  { client: 'Bullpen', logo: bullpen, note: 'how to get eligible for the $ANSEM airdrop', views: '86.6K', engagement: '443' },
+  { client: 'Polymarket', logo: polymarket, note: 'polymarket airdrop unboxing', views: '30K', engagement: '337' },
 ];
 
 const totals = [
   { icon: Clapperboard, value: '9', label: 'featured brand videos' },
-  { icon: Eye, value: '208K+', label: 'total views generated' },
+  { icon: Eye, value: '216K+', label: 'total views generated' },
   { icon: HeartHandshake, value: '2.6K+', label: 'total engagement' },
 ];
 

@@ -1,36 +1,78 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Eye, HeartHandshake, Play } from 'lucide-react';
+import { Eye, HeartHandshake } from 'lucide-react';
 import { X_URL } from '@/lib/links';
 
 const videos = [
-  { id: '2033939146675556733', client: 'CAKE WALLET', views: '27.3K', engagement: '419', note: 'wallet promo', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2033939037141311488/img/U-XKylWRvzN_Z_VQ.jpg' },
-  { id: '2049729795521663236', client: 'FHENIX VAULT', views: '15.2K', engagement: '297', note: 'vibe coded using fhenix coFHE tech and claude', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2049727811167100928/img/o1CG5wuDXy_uQAUc.jpg' },
-  { id: '2077419536329154699', client: 'TANGEM RING', views: '11.4K', engagement: '211', note: 'hardware wallet', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2077414535942787072/img/GkZXVKXJJhH6WOnn.jpg' },
-  { id: '2075816718228918417', client: 'FHENIX UNBOXING', views: '10.5K', engagement: '240', note: 'merch unboxing video', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2075782900579254272/img/zZmz2Igq5ph-N55T.jpg' },
-  { id: '2073742340645421497', client: 'BASE APP', views: '9.6K', engagement: '228', note: 'how base is an all in one app', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2073740738878406656/img/N51oZoJC6rbBaD5r.jpg' },
-  { id: '2088145273705173120', client: 'FLAP.SH', views: '10.7K', engagement: '237', note: 'how memecoin pairing and dividend mechanics work on flap', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2088140121019400193/img/v-ZDosb_WxZMt36g.jpg' },
-  { id: '2026264585968439367', client: 'FLUTON', views: '8.7K', engagement: '201', note: 'brand promo', ratio: 'aspect-[9/16]', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2026264044689412097/img/HPygeQPG5VH7mUJd.jpg' },
-  { id: '2072946638734459047', client: 'BULLPEN', views: '85.5K', engagement: '448', note: 'how to get eligible for the $ANSEM airdrop', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2072944947318439936/img/XZyOXKJQi1daSPH1.jpg' },
-  { id: '1984248043999277164', client: 'POLYMARKET', views: '29.9K', engagement: '339', note: 'polymarket airdrop unboxing', ratio: 'aspect-[9/16]', thumb: 'https://pbs.twimg.com/media/G4l0gvNbwAAV0I9.jpg' },
+  { id: '2033939146675556733', client: 'CAKE WALLET', views: '27.6K', engagement: '414', note: 'wallet promo', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2033939037141311488/img/U-XKylWRvzN_Z_VQ.jpg' },
+  { id: '2049729795521663236', client: 'FHENIX VAULT', views: '15.6K', engagement: '289', note: 'vibe coded using fhenix coFHE tech and claude', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2049727811167100928/img/o1CG5wuDXy_uQAUc.jpg' },
+  { id: '2077419536329154699', client: 'TANGEM RING', views: '12.6K', engagement: '205', note: 'hardware wallet', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2077414535942787072/img/GkZXVKXJJhH6WOnn.jpg' },
+  { id: '2075816718228918417', client: 'FHENIX UNBOXING', views: '11.4K', engagement: '239', note: 'merch unboxing video', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2075782900579254272/img/zZmz2Igq5ph-N55T.jpg' },
+  { id: '2073742340645421497', client: 'BASE APP', views: '10.4K', engagement: '227', note: 'how base is an all in one app', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2073740738878406656/img/N51oZoJC6rbBaD5r.jpg' },
+  { id: '2088145273705173120', client: 'FLAP.SH', views: '13.1K', engagement: '261', note: 'how memecoin pairing and dividend mechanics work on flap', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2088140121019400193/img/v-ZDosb_WxZMt36g.jpg' },
+  { id: '2026264585968439367', client: 'FLUTON', views: '8,950', engagement: '200', note: 'brand promo', ratio: 'aspect-[9/16]', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2026264044689412097/img/HPygeQPG5VH7mUJd.jpg' },
+  { id: '2072946638734459047', client: 'BULLPEN', views: '86.6K', engagement: '443', note: 'how to get eligible for the $ANSEM airdrop', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2072944947318439936/img/XZyOXKJQi1daSPH1.jpg' },
+  { id: '1984248043999277164', client: 'POLYMARKET', views: '30K', engagement: '337', note: 'polymarket airdrop unboxing', ratio: 'aspect-[9/16]', thumb: 'https://pbs.twimg.com/media/G4l0gvNbwAAV0I9.jpg' },
 ];
 
-// X's embedded player returns "AccessDenied", so each poster opens the post on X.
+// X's official post embed: the video plays in place on the first click.
+type Twttr = {
+  ready: (cb: (t: Twttr) => void) => void;
+  widgets: {
+    createTweet: (id: string, el: HTMLElement, opts: Record<string, string | boolean>) => Promise<HTMLElement | undefined>;
+  };
+};
+
+let twttr: Promise<Twttr> | undefined;
+function loadTwttr() {
+  twttr ??= new Promise<Twttr>((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://platform.twitter.com/widgets.js';
+    script.async = true;
+    script.onload = () => (window as unknown as { twttr: Twttr }).twttr.ready(resolve);
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+  return twttr;
+}
+
 function VideoPlayer({ id, ratio, thumb, client }: { id: string; ratio: string; thumb: string; client: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const slot = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [thumbError, setThumbError] = useState(false);
 
-  return (
-    <a
-      href={`${X_URL}/status/${id}`}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={`Watch the ${client} video on X`}
-      className={`group relative block ${ratio} w-full overflow-hidden rounded-xl bg-neutral-900`}
-    >
+  useEffect(() => {
+    const el = slot.current!;
+    let live = true;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        loadTwttr()
+          .then((t) => {
+            if (!live) return undefined;
+            el.replaceChildren();
+            return t.widgets.createTweet(id, el, { theme: 'dark', conversation: 'none', dnt: true, align: 'center' });
+          })
+          .then((tweet) => live && setState(tweet ? 'ready' : 'failed'))
+          .catch(() => live && setState('failed'));
+      },
+      { rootMargin: '600px' },
+    );
+    io.observe(box.current!);
+    return () => {
+      live = false;
+      io.disconnect();
+    };
+  }, [id]);
+
+  const poster = (
+    <>
       {thumbError ? (
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-950">
-          <span className="font-display text-2xl tracking-wide text-neutral-600">{client}</span>
-        </div>
+        <span className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-950 font-display text-2xl tracking-wide text-neutral-600">
+          {client}
+        </span>
       ) : (
         <img
           src={thumb}
@@ -40,13 +82,23 @@ function VideoPlayer({ id, ratio, thumb, client }: { id: string; ratio: string; 
           className="absolute inset-0 h-full w-full object-cover"
         />
       )}
-      <div className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/10" />
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-black text-white shadow-[0_4px_0_rgba(245,163,199,0.9)] ring-2 ring-white/80 transition-transform group-hover:scale-110">
-          <Play size={28} fill="currentColor" className="ml-1" />
-        </span>
-      </div>
-    </a>
+      <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-xs font-bold tracking-widest text-white">
+        {state === 'failed' ? 'WATCH ON X' : 'LOADING VIDEO'}
+      </span>
+    </>
+  );
+  const posterClass = `relative block ${ratio} w-full overflow-hidden rounded-xl bg-neutral-900`;
+
+  return (
+    <div ref={box}>
+      {state === 'loading' && <div className={posterClass}>{poster}</div>}
+      {state === 'failed' && (
+        <a href={`${X_URL}/status/${id}`} target="_blank" rel="noreferrer" className={posterClass}>
+          {poster}
+        </a>
+      )}
+      <div ref={slot} className={state === 'ready' ? '[&>*]:!my-0' : 'h-0 overflow-hidden'} />
+    </div>
   );
 }
 
@@ -63,11 +115,11 @@ export default function Videography() {
         >
           <h2 className="font-display text-5xl text-[#f5a3c7] sm:text-7xl">VIDEO CONTENT</h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-neutral-400">
-            Videos I made for projects I worked with. Press play to watch them on X.
+            Videos I made for projects I worked with. Press play and watch them right here.
           </p>
         </motion.div>
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {videos.map((v, i) => (
             <motion.div
               key={v.id}

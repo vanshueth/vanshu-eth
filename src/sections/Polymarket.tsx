@@ -7,63 +7,63 @@ const tweets = [
   {
     date: '26 Oct 2025',
     text: '"If i make it from Polymarket\u2026" meme',
-    views: '204,059', likes: '1,040', reposts: '15', replies: '104', bookmarks: '194',
+    views: '204,297', likes: '1,021', reposts: '21', replies: '102', bookmarks: '193',
     url: 'https://x.com/vanshu/status/1982425253377868032',
     featured: true,
   },
   {
     date: '8 Feb 2026',
     text: 'Polymarket affiliate analytics flex. $174k revenue generated',
-    views: '68,552', likes: '477', reposts: '8', replies: '141', bookmarks: '133',
+    views: '70,209', likes: '472', reposts: '9', replies: '141', bookmarks: '128',
     url: 'https://x.com/vanshu/status/2020377179939631304',
     featured: true,
   },
   {
     date: '9 Nov 2025',
     text: '30-day recap. Got the Polymarket badge, merch and $19k+ revenue for PM',
-    views: '48,713', likes: '403', reposts: '7', replies: '135', bookmarks: '88',
+    views: '48,857', likes: '398', reposts: '7', replies: '134', bookmarks: '89',
     url: 'https://x.com/vanshu/status/1987469172285333557',
   },
   {
     date: '29 Oct 2025',
     text: 'Just got the Polymarket airdrop',
-    views: '43,481', likes: '303', reposts: '4', replies: '79', bookmarks: '32',
+    views: '43,556', likes: '293', reposts: '5', replies: '77', bookmarks: '32',
     url: 'https://x.com/vanshu/status/1983420684949958690',
   },
   {
     date: '24 Oct 2025',
     text: '"locked in Polymarket supercycle" meme',
-    views: '23,641', likes: '332', reposts: '7', replies: '43', bookmarks: '47',
+    views: '23,698', likes: '317', reposts: '8', replies: '43', bookmarks: '46',
     url: 'https://x.com/vanshu/status/1981773921235218666',
   },
   {
     date: '9 Nov 2025',
     text: 'Lost the Polymarket badge, got a new pink one',
-    views: '18,461', likes: '239', reposts: '1', replies: '97', bookmarks: '5',
+    views: '18,527', likes: '239', reposts: '2', replies: '97', bookmarks: '5',
     url: 'https://x.com/vanshu/status/1987378374743146697',
   },
   {
     date: '16 Oct 2025',
     text: 'crime not being on @polymarket',
-    views: '15,843', likes: '200', reposts: '2', replies: '61', bookmarks: '18',
+    views: '15,903', likes: '197', reposts: '5', replies: '60', bookmarks: '18',
     url: 'https://x.com/vanshu/status/1978731619058921848',
   },
   {
     date: '18 Apr 2026',
     text: 'Quote-tweet about 2026 trading research that includes Polymarket',
-    views: '10,516', likes: '110', reposts: '3', replies: '23', bookmarks: '81',
+    views: '10,959', likes: '107', reposts: '3', replies: '22', bookmarks: '81',
     url: 'https://x.com/vanshu/status/2045518827757371901',
   },
   {
     date: '10 Jun 2026',
     text: 'Long post comparing Kalshi vs Polymarket after India\u2019s ban',
-    views: '9,905', likes: '97', reposts: '2', replies: '21', bookmarks: '5',
+    views: '10,129', likes: '95', reposts: '2', replies: '20', bookmarks: '4',
     url: 'https://x.com/vanshu/status/2064611313666711814',
   },
   {
     date: '1 Nov 2025',
     text: 'Halloween post calling out "another polymarket trader"',
-    views: '8,466', likes: '139', reposts: '3', replies: '44', bookmarks: '6',
+    views: '8,504', likes: '135', reposts: '3', replies: '43', bookmarks: '6',
     url: 'https://x.com/vanshu/status/1984607274590224538',
   },
 ];
@@ -135,7 +135,7 @@ export default function Polymarket() {
           {/* overall stats */}
           <div className="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-4">
             <div className="rounded-2xl border-2 border-[#f5a3c7] px-8 py-4 font-display text-2xl text-white shadow-[6px_6px_0_#f5a3c7] sm:text-3xl">
-              451,637 views
+              454,639 views
             </div>
             <div className="rounded-2xl border-2 border-[#f5a3c7] px-8 py-4 font-display text-2xl text-white shadow-[6px_6px_0_#f5a3c7] sm:text-3xl">
               600+ users onboarded
