@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Eye, HeartHandshake, Play } from 'lucide-react';
 
@@ -14,48 +14,86 @@ const videos = [
   { id: '1984248043999277164', client: 'POLYMARKET', views: '29.9K', engagement: '339', note: 'polymarket airdrop unboxing', ratio: 'aspect-[9/16]', thumb: 'https://pbs.twimg.com/media/G4l0gvNbwAAV0I9.jpg' },
 ];
 
+// X's embed ignores autoplay, so it is loaded before the click. Our poster sits on
+// top without catching clicks, which means the first click lands on X's own play button.
 function VideoPlayer({ id, ratio, thumb, client }: { id: string; ratio: string; thumb: string; client: string }) {
-  const [playing, setPlaying] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [near, setNear] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [started, setStarted] = useState(false);
   const [thumbError, setThumbError] = useState(false);
 
-  if (playing) {
-    return (
-      <iframe
-        src={`https://platform.twitter.com/embed/Video.html?id=${id}&autoplay=1`}
-        title={`${client} video`}
-        className={`${ratio} w-full rounded-xl border-0 bg-neutral-900`}
-        allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-        allowFullScreen
-      />
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        io.disconnect();
+      },
+      { rootMargin: '400px' },
     );
-  }
+    io.observe(box.current!);
+    return () => io.disconnect();
+  }, []);
+
+  // A click inside another site's iframe is only visible to us as focus moving into it.
+  useEffect(() => {
+    if (!loaded || started) return;
+    const check = () => {
+      if (document.activeElement === frame.current) setStarted(true);
+    };
+    const timer = window.setInterval(check, 150);
+    return () => window.clearInterval(timer);
+  }, [loaded, started]);
+
+  const onLoad = () => {
+    setLoaded(true);
+    // Phones don't report that focus reliably, so show X's player straight away there.
+    if (window.matchMedia('(pointer: coarse)').matches) setStarted(true);
+  };
 
   return (
-    <button
-      onClick={() => setPlaying(true)}
-      aria-label={`Play ${client} video`}
-      className={`group relative block ${ratio} w-full overflow-hidden rounded-xl bg-neutral-900`}
-    >
-      {thumbError ? (
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-950">
-          <span className="font-display text-2xl tracking-wide text-neutral-600">{client}</span>
-        </div>
-      ) : (
-        <img
-          src={thumb}
-          alt={`${client} video thumbnail`}
-          loading="lazy"
-          onError={() => setThumbError(true)}
-          className="absolute inset-0 h-full w-full object-cover"
+    <div ref={box} className={`group relative ${ratio} w-full overflow-hidden rounded-xl bg-neutral-900`}>
+      {near && (
+        <iframe
+          ref={frame}
+          src={`https://platform.twitter.com/embed/Video.html?id=${id}`}
+          title={`${client} video`}
+          onLoad={onLoad}
+          className="absolute inset-0 h-full w-full border-0"
+          allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+          allowFullScreen
         />
       )}
-      <div className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/10" />
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-black text-white shadow-[0_4px_0_rgba(245,163,199,0.9)] ring-2 ring-white/80 transition-transform group-hover:scale-110">
-          <Play size={28} fill="currentColor" className="ml-1" />
-        </span>
-      </div>
-    </button>
+      {!started && (
+        <div
+          aria-hidden
+          onClick={() => setStarted(true)}
+          className={`absolute inset-0 cursor-pointer ${loaded ? 'pointer-events-none' : ''}`}
+        >
+          {thumbError ? (
+            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-950">
+              <span className="font-display text-2xl tracking-wide text-neutral-600">{client}</span>
+            </div>
+          ) : (
+            <img
+              src={thumb}
+              alt=""
+              loading="lazy"
+              onError={() => setThumbError(true)}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          )}
+          <div className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/10" />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-black text-white shadow-[0_4px_0_rgba(245,163,199,0.9)] ring-2 ring-white/80 transition-transform group-hover:scale-110">
+              <Play size={28} fill="currentColor" className="ml-1" />
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
