@@ -138,7 +138,7 @@ export default function Polymarket() {
               451,637 views
             </div>
             <div className="rounded-2xl border-2 border-[#f5a3c7] px-8 py-4 font-display text-2xl text-white shadow-[6px_6px_0_#f5a3c7] sm:text-3xl">
-              2,000+ users onboarded
+              600+ users onboarded
             </div>
           </div>
         </motion.div>
@@ -152,7 +152,7 @@ export default function Polymarket() {
           className="mx-auto mb-10 max-w-md lg:hidden"
         >
           <div className="rounded-2xl border-2 border-[#f5a3c7] bg-white p-2 shadow-[8px_8px_0_#f5a3c7]">
-            <img src={dashboard} alt="Polymarket affiliate dashboard: 1,663 clicks, 554 leads, US$258,038.35 in sales" className="w-full rounded-xl" loading="lazy" width={1400} height={830} />
+            <img src={dashboard} alt="Polymarket affiliate dashboard: 1,681 clicks, 634 leads, US$273,198.78 in sales" className="w-full rounded-xl" loading="lazy" width={1400} height={954} />
           </div>
           <p className="font-script mt-3 text-center text-xl text-[#f5a3c7]">my actual affiliate dashboard ↓</p>
         </motion.div>
@@ -176,7 +176,7 @@ export default function Polymarket() {
             className="relative mx-auto hidden w-full max-w-[620px] lg:sticky lg:top-28 lg:block"
           >
             <div className="rotate-1 rounded-2xl border-2 border-[#f5a3c7] bg-white p-3 shadow-[12px_12px_0_#f5a3c7] transition-transform duration-300 hover:rotate-0">
-              <img src={dashboard} alt="Polymarket affiliate dashboard: 1,663 clicks, 554 leads, US$258,038.35 in sales" className="w-full rounded-xl" loading="lazy" width={1400} height={830} />
+              <img src={dashboard} alt="Polymarket affiliate dashboard: 1,681 clicks, 634 leads, US$273,198.78 in sales" className="w-full rounded-xl" loading="lazy" width={1400} height={954} />
             </div>
             <p className="font-script mt-4 rotate-[-2deg] text-center text-3xl text-[#f5a3c7]">
               the dashboard behind these posts
