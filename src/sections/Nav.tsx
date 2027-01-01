@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { X_URL } from '@/lib/links';
 
 const links = [
   { label: 'WHO AM I', href: '#who' },
@@ -40,7 +41,7 @@ export default function Nav() {
             </a>
           ))}
           <a
-            href="https://x.com/vanshuETH"
+            href={X_URL}
             target="_blank"
             rel="noreferrer"
             className="rounded-full bg-pink-brand px-5 py-2 text-[11px] font-bold tracking-widest text-black transition-transform hover:scale-105"
@@ -49,7 +50,7 @@ export default function Nav() {
           </a>
         </div>
 
-        <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="menu">
+        <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </nav>

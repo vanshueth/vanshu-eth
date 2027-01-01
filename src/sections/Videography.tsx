@@ -4,12 +4,12 @@ import { Eye, HeartHandshake, Play } from 'lucide-react';
 
 const videos = [
   { id: '2033939146675556733', client: 'CAKE WALLET', views: '27.3K', engagement: '419', note: 'wallet promo', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2033939037141311488/img/U-XKylWRvzN_Z_VQ.jpg' },
-  { id: '2049729795521663236', client: 'FHENIX VAULT', views: '15.2K', engagement: '297', note: 'vibe coded using fhenix coffee tech and claude', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2049727811167100928/img/o1CG5wuDXy_uQAUc.jpg' },
+  { id: '2049729795521663236', client: 'FHENIX VAULT', views: '15.2K', engagement: '297', note: 'vibe coded using fhenix coFHE tech and claude', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2049727811167100928/img/o1CG5wuDXy_uQAUc.jpg' },
   { id: '2077419536329154699', client: 'TANGEM RING', views: '11.4K', engagement: '211', note: 'hardware wallet', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2077414535942787072/img/GkZXVKXJJhH6WOnn.jpg' },
   { id: '2075816718228918417', client: 'FHENIX UNBOXING', views: '10.5K', engagement: '240', note: 'merch unboxing video', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2075782900579254272/img/zZmz2Igq5ph-N55T.jpg' },
-  { id: '2073742340645421497', client: 'BASE APP', views: '9.6K', engagement: '228', note: 'how base is a all in one app', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2073740738878406656/img/N51oZoJC6rbBaD5r.jpg' },
+  { id: '2073742340645421497', client: 'BASE APP', views: '9.6K', engagement: '228', note: 'how base is an all in one app', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2073740738878406656/img/N51oZoJC6rbBaD5r.jpg' },
   { id: '2088145273705173120', client: 'FLAP.SH', views: '10.7K', engagement: '237', note: 'how memecoin pairing and dividend mechanics work on flap', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2088140121019400193/img/v-ZDosb_WxZMt36g.jpg' },
-  { id: '2026264585968439367', client: 'FLUTONIO', views: '8.7K', engagement: '201', note: 'brand promo', ratio: 'aspect-[9/16]', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2026264044689412097/img/HPygeQPG5VH7mUJd.jpg' },
+  { id: '2026264585968439367', client: 'FLUTON', views: '8.7K', engagement: '201', note: 'brand promo', ratio: 'aspect-[9/16]', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2026264044689412097/img/HPygeQPG5VH7mUJd.jpg' },
   { id: '2072946638734459047', client: 'BULLPEN', views: '85.5K', engagement: '448', note: 'how to get eligible for the $ANSEM airdrop', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2072944947318439936/img/XZyOXKJQi1daSPH1.jpg' },
   { id: '1984248043999277164', client: 'POLYMARKET', views: '29.9K', engagement: '339', note: 'polymarket airdrop unboxing', ratio: 'aspect-[9/16]', thumb: 'https://pbs.twimg.com/media/G4l0gvNbwAAV0I9.jpg' },
 ];
@@ -22,7 +22,7 @@ function VideoPlayer({ id, ratio, thumb, client }: { id: string; ratio: string; 
     return (
       <iframe
         src={`https://platform.twitter.com/embed/Video.html?id=${id}&autoplay=1`}
-        title="video"
+        title={`${client} video`}
         className={`${ratio} w-full rounded-xl border-0 bg-neutral-900`}
         allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
         allowFullScreen
@@ -33,7 +33,7 @@ function VideoPlayer({ id, ratio, thumb, client }: { id: string; ratio: string; 
   return (
     <button
       onClick={() => setPlaying(true)}
-      aria-label="Play video"
+      aria-label={`Play ${client} video`}
       className={`group relative block ${ratio} w-full overflow-hidden rounded-xl bg-neutral-900`}
     >
       {thumbError ? (
@@ -43,7 +43,7 @@ function VideoPlayer({ id, ratio, thumb, client }: { id: string; ratio: string; 
       ) : (
         <img
           src={thumb}
-          alt="video thumbnail"
+          alt={`${client} video thumbnail`}
           loading="lazy"
           onError={() => setThumbError(true)}
           className="absolute inset-0 h-full w-full object-cover"

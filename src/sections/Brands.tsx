@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
-import cakeWallet from '@/assets/brands/cake-wallet.png';
-import fhenix from '@/assets/brands/fhenix.png';
-import tangem from '@/assets/brands/tangem.png';
-import base from '@/assets/brands/base.png';
-import polymarket from '@/assets/brands/polymarket.png';
-import fluton from '@/assets/brands/fluton.png';
-import flap from '@/assets/brands/flapdotsh.png';
+import cakeWallet from '@/assets/brands/cake-wallet.webp';
+import fhenix from '@/assets/brands/fhenix.webp';
+import tangem from '@/assets/brands/tangem.webp';
+import base from '@/assets/brands/base.webp';
+import polymarket from '@/assets/brands/polymarket.webp';
+import fluton from '@/assets/brands/fluton.webp';
+import bullpen from '@/assets/brands/bullpen.webp';
+import flap from '@/assets/brands/flapdotsh.webp';
 
 const brands = [
   { name: 'Cake Wallet', logo: cakeWallet },
@@ -15,6 +16,7 @@ const brands = [
   { name: 'Polymarket', logo: polymarket },
   { name: 'Fluton', logo: fluton },
   { name: 'Flap.sh', logo: flap },
+  { name: 'Bullpen', logo: bullpen },
 ];
 
 export default function Brands() {
@@ -37,7 +39,7 @@ export default function Brands() {
 
         <div className="flex w-max animate-[brands-scroll_40s_linear_infinite] gap-10 pr-10">
           {[...brands, ...brands, ...brands, ...brands].map((brand, i) => (
-            <div key={`${brand.name}-${i}`} className="flex flex-col items-center gap-3">
+            <div key={`${brand.name}-${i}`} aria-hidden={i >= brands.length} className="flex flex-col items-center gap-3">
               <div className="h-20 w-20 overflow-hidden rounded-full bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.12)] transition-transform duration-300 hover:scale-110 sm:h-24 sm:w-24">
                 <img
                   src={brand.logo}

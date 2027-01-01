@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import Nav from '@/sections/Nav';
 import Hero from '@/sections/Hero';
 import WhoAmI from '@/sections/WhoAmI';
@@ -11,6 +12,7 @@ import Footer from '@/sections/Footer';
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-white text-neutral-900">
       <Nav />
       <main>
@@ -25,5 +27,6 @@ export default function App() {
       </main>
       <Footer />
     </div>
+    </MotionConfig>
   );
 }

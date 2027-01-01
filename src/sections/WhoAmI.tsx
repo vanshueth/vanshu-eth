@@ -45,7 +45,10 @@ export default function WhoAmI() {
             >
               <img
                 src={cutout}
-                alt="Vanshika"
+                alt="Vanshika working on a laptop"
+                loading="lazy"
+                width={1008}
+                height={1518}
                 className="relative z-10 w-full lg:-mr-16"
               />
               {/* soft ground shadow */}

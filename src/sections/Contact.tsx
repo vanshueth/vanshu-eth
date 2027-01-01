@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Twitter, ArrowUpRight, Send } from 'lucide-react';
+import { TG_URL, X_URL } from '@/lib/links';
 
 const services = ['sponsored tweets', 'unboxings', 'walkthroughs', 'monthly packages'];
 
@@ -37,7 +38,7 @@ export default function Contact() {
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <a
-            href="https://x.com/vanshuETH"
+            href={X_URL}
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-2 rounded-full bg-black px-8 py-4 text-xs font-bold tracking-widest text-white transition-transform hover:scale-105"
@@ -45,7 +46,7 @@ export default function Contact() {
             <Twitter size={15} /> DM ME ON X <ArrowUpRight size={14} />
           </a>
           <a
-            href="https://t.me/vanshueth"
+            href={TG_URL}
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-2 rounded-full bg-black px-8 py-4 text-xs font-bold tracking-widest text-white transition-transform hover:scale-105"

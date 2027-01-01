@@ -1,69 +1,70 @@
 import { motion } from 'framer-motion';
 import { BadgeCheck, Heart, MessageCircle, Repeat2, Bookmark, Eye, ArrowUpRight } from 'lucide-react';
-import dashboard from '@/assets/polymarket_dashboard.png';
+import { X_HANDLE } from '@/lib/links';
+import dashboard from '@/assets/polymarket_dashboard.webp';
 
 const tweets = [
   {
     date: '26 Oct 2025',
     text: '"If i make it from Polymarket\u2026" meme',
     views: '204,059', likes: '1,040', reposts: '15', replies: '104', bookmarks: '194',
-    url: 'https://x.com/vanshuETH/status/1982425253377868032',
+    url: 'https://x.com/vanshu/status/1982425253377868032',
     featured: true,
   },
   {
     date: '8 Feb 2026',
     text: 'Polymarket affiliate analytics flex. $174k revenue generated',
     views: '68,552', likes: '477', reposts: '8', replies: '141', bookmarks: '133',
-    url: 'https://x.com/vanshuETH/status/2020377179939631304',
+    url: 'https://x.com/vanshu/status/2020377179939631304',
     featured: true,
   },
   {
     date: '9 Nov 2025',
     text: '30-day recap. Got the Polymarket badge, merch and $19k+ revenue for PM',
     views: '48,713', likes: '403', reposts: '7', replies: '135', bookmarks: '88',
-    url: 'https://x.com/vanshuETH/status/1987469172285333557',
+    url: 'https://x.com/vanshu/status/1987469172285333557',
   },
   {
     date: '29 Oct 2025',
     text: 'Just got the Polymarket airdrop',
     views: '43,481', likes: '303', reposts: '4', replies: '79', bookmarks: '32',
-    url: 'https://x.com/vanshuETH/status/1983420684949958690',
+    url: 'https://x.com/vanshu/status/1983420684949958690',
   },
   {
     date: '24 Oct 2025',
     text: '"locked in Polymarket supercycle" meme',
     views: '23,641', likes: '332', reposts: '7', replies: '43', bookmarks: '47',
-    url: 'https://x.com/vanshuETH/status/1981773921235218666',
+    url: 'https://x.com/vanshu/status/1981773921235218666',
   },
   {
     date: '9 Nov 2025',
     text: 'Lost the Polymarket badge, got a new pink one',
     views: '18,461', likes: '239', reposts: '1', replies: '97', bookmarks: '5',
-    url: 'https://x.com/vanshuETH/status/1987378374743146697',
+    url: 'https://x.com/vanshu/status/1987378374743146697',
   },
   {
     date: '16 Oct 2025',
     text: 'crime not being on @polymarket',
     views: '15,843', likes: '200', reposts: '2', replies: '61', bookmarks: '18',
-    url: 'https://x.com/vanshuETH/status/1978731619058921848',
+    url: 'https://x.com/vanshu/status/1978731619058921848',
   },
   {
     date: '18 Apr 2026',
     text: 'Quote-tweet about 2026 trading research that includes Polymarket',
     views: '10,516', likes: '110', reposts: '3', replies: '23', bookmarks: '81',
-    url: 'https://x.com/vanshuETH/status/2045518827757371901',
+    url: 'https://x.com/vanshu/status/2045518827757371901',
   },
   {
     date: '10 Jun 2026',
     text: 'Long post comparing Kalshi vs Polymarket after India\u2019s ban',
     views: '9,905', likes: '97', reposts: '2', replies: '21', bookmarks: '5',
-    url: 'https://x.com/vanshuETH/status/2064611313666711814',
+    url: 'https://x.com/vanshu/status/2064611313666711814',
   },
   {
     date: '1 Nov 2025',
     text: 'Halloween post calling out "another polymarket trader"',
     views: '8,466', likes: '139', reposts: '3', replies: '44', bookmarks: '6',
-    url: 'https://x.com/vanshuETH/status/1984607274590224538',
+    url: 'https://x.com/vanshu/status/1984607274590224538',
   },
 ];
 
@@ -94,7 +95,7 @@ function TweetCard({ t, i }: { t: (typeof tweets)[number]; i: number }) {
             <div className="flex items-center gap-1 text-[13px] font-bold text-black">
               Vanshika✨ <BadgeCheck size={12} className="text-sky-500" />
             </div>
-            <div className="text-[11px] text-neutral-500">@vanshuETH · {t.date}</div>
+            <div className="text-[11px] text-neutral-500">{X_HANDLE} · {t.date}</div>
           </div>
         </div>
         <ArrowUpRight size={15} className="text-black/40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -151,7 +152,7 @@ export default function Polymarket() {
           className="mx-auto mb-10 max-w-md lg:hidden"
         >
           <div className="rounded-2xl border-2 border-[#f5a3c7] bg-white p-2 shadow-[8px_8px_0_#f5a3c7]">
-            <img src={dashboard} alt="Polymarket affiliate dashboard: 1,663 clicks, 554 leads, US$258,038.35 in sales" className="w-full rounded-xl" />
+            <img src={dashboard} alt="Polymarket affiliate dashboard: 1,663 clicks, 554 leads, US$258,038.35 in sales" className="w-full rounded-xl" loading="lazy" width={1400} height={830} />
           </div>
           <p className="font-script mt-3 text-center text-xl text-[#f5a3c7]">my actual affiliate dashboard ↓</p>
         </motion.div>
@@ -175,7 +176,7 @@ export default function Polymarket() {
             className="relative mx-auto hidden w-full max-w-[620px] lg:sticky lg:top-28 lg:block"
           >
             <div className="rotate-1 rounded-2xl border-2 border-[#f5a3c7] bg-white p-3 shadow-[12px_12px_0_#f5a3c7] transition-transform duration-300 hover:rotate-0">
-              <img src={dashboard} alt="Polymarket affiliate dashboard: 1,663 clicks, 554 leads, US$258,038.35 in sales" className="w-full rounded-xl" />
+              <img src={dashboard} alt="Polymarket affiliate dashboard: 1,663 clicks, 554 leads, US$258,038.35 in sales" className="w-full rounded-xl" loading="lazy" width={1400} height={830} />
             </div>
             <p className="font-script mt-4 rotate-[-2deg] text-center text-3xl text-[#f5a3c7]">
               the dashboard behind these posts

@@ -1,20 +1,21 @@
 import { motion } from 'framer-motion';
 import { Clapperboard, Eye, HeartHandshake, ArrowUpRight } from 'lucide-react';
-import cakeWallet from '@/assets/brands/cake-wallet.png';
-import fhenix from '@/assets/brands/fhenix.png';
-import tangem from '@/assets/brands/tangem.png';
-import base from '@/assets/brands/base.png';
-import fluton from '@/assets/brands/fluton.png';
-import polymarket from '@/assets/brands/polymarket.png';
-import flap from '@/assets/brands/flapdotsh.png';
-import bullpen from '@/assets/brands/bullpen.png';
+import { X_URL } from '@/lib/links';
+import cakeWallet from '@/assets/brands/cake-wallet.webp';
+import fhenix from '@/assets/brands/fhenix.webp';
+import tangem from '@/assets/brands/tangem.webp';
+import base from '@/assets/brands/base.webp';
+import fluton from '@/assets/brands/fluton.webp';
+import polymarket from '@/assets/brands/polymarket.webp';
+import flap from '@/assets/brands/flapdotsh.webp';
+import bullpen from '@/assets/brands/bullpen.webp';
 
 const videos = [
   { client: 'Cake Wallet', logo: cakeWallet, note: 'wallet promo', views: '27.3K', engagement: '419' },
-  { client: 'Fhenix Vault', logo: fhenix, note: 'vibe coded using fhenix coffee tech and claude', views: '15.2K', engagement: '297' },
+  { client: 'Fhenix Vault', logo: fhenix, note: 'vibe coded using fhenix coFHE tech and claude', views: '15.2K', engagement: '297' },
   { client: 'Tangem Ring', logo: tangem, note: 'hardware wallet', views: '11.4K', engagement: '211' },
   { client: 'Fhenix Unboxing', logo: fhenix, note: 'merch unboxing video', views: '10.5K', engagement: '240' },
-  { client: 'Base App', logo: base, note: 'how base is a all in one app', views: '9.6K', engagement: '228' },
+  { client: 'Base App', logo: base, note: 'how base is an all in one app', views: '9.6K', engagement: '228' },
   { client: 'Flap.sh', logo: flap, note: 'how memecoin pairing and dividend mechanics work on flap', views: '10.7K', engagement: '237' },
   { client: 'Fluton', logo: fluton, note: 'brand promo', views: '8.7K', engagement: '201' },
   { client: 'Bullpen', logo: bullpen, note: 'how to get eligible for the $ANSEM airdrop', views: '85.5K', engagement: '448' },
@@ -87,7 +88,10 @@ export default function CaseStudy() {
               <div className="flex items-center gap-4">
                 <img
                   src={v.logo}
-                  alt={v.client}
+                  alt={`${v.client} logo`}
+                  loading="lazy"
+                  width={44}
+                  height={44}
                   className="h-11 w-11 rounded-full border border-black/10 object-cover"
                 />
                 <div>
@@ -115,7 +119,7 @@ export default function CaseStudy() {
           className="mt-8 text-center"
         >
           <a
-            href="https://x.com/vanshuETH"
+            href={X_URL}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-xs font-bold tracking-widest text-white transition-transform hover:scale-105"

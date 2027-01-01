@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import portrait from '@/assets/vanshika_stool.jpg';
+import portrait from '@/assets/vanshika_stool.webp';
 
 const niches = ['DeFi', 'Wallets', 'Hardware', 'L2s', 'Privacy', 'Memes'];
 
@@ -16,7 +16,7 @@ export default function Niche() {
         >
           <div className="relative mx-auto w-full max-w-sm">
             <div className="overflow-hidden rounded-2xl border border-white/10">
-              <img src={portrait} alt="Vanshika" className="aspect-[3/4] w-full object-cover object-top" />
+              <img src={portrait} alt="Vanshika, crypto UGC creator" loading="lazy" width={900} height={1350} className="aspect-[3/4] w-full object-cover object-top" />
             </div>
           </div>
         </motion.div>
