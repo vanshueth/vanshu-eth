@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>test</title><style>body{margin:20px;background:#f5a3c7;display:flex;gap:20px;align-items:flex-start}body>div{width:550px}</style></head><body><div id="a">A video</div><div id="b">B media</div>
+<script src="https://platform.twitter.com/widgets.js"></script><script>
+twttr.ready(t=>{const id='2108788766920032712';const a=document.getElementById('a'),b=document.getElementById('b');
+if(t.widgets.createVideo)t.widgets.createVideo(id,a,{theme:'dark'});else a.append(' createVideo missing');
+t.widgets.createTweet(id,b,{theme:'dark',mediaMaxWidth:560,conversation:'none'});});
+</script></body></html>
