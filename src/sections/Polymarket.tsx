@@ -95,7 +95,7 @@ function TweetCard({ t, i }: { t: (typeof tweets)[number]; i: number }) {
             <div className="flex items-center gap-1 text-[13px] font-bold text-black">
               Vanshika✨ <BadgeCheck size={12} className="text-sky-500" />
             </div>
-            <div className="text-[11px] text-neutral-500">{X_HANDLE} · {t.date}</div>
+            <div className="text-[0.6875rem] text-neutral-500">{X_HANDLE} · {t.date}</div>
           </div>
         </div>
         <ArrowUpRight size={15} className="text-black/40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -103,7 +103,7 @@ function TweetCard({ t, i }: { t: (typeof tweets)[number]; i: number }) {
 
       <p className="mt-3 text-sm font-medium leading-snug text-black">{t.text}</p>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-semibold text-neutral-600">
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[0.6875rem] font-semibold text-neutral-600">
         <span className="flex items-center gap-1"><Eye size={12} className="text-black" /> {t.views}</span>
         <span className="flex items-center gap-1"><Heart size={12} /> {t.likes}</span>
         <span className="flex items-center gap-1"><Repeat2 size={12} /> {t.reposts}</span>
@@ -125,7 +125,7 @@ export default function Polymarket() {
           transition={{ duration: 0.6 }}
           className="mb-12 text-center"
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-white/70">
+          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.35em] text-white/70">
             5 months as a
           </p>
           <h2 className="font-display mt-4 text-5xl text-white sm:text-7xl">

@@ -4,9 +4,8 @@ import VideoPlayer from '@/components/VideoPlayer';
 import { X_URL } from '@/lib/links';
 
 const stats = [
+  { value: '3.8M+', label: 'total views from the dress and TOKEN2049', big: true },
   { value: '$9,200', label: 'raised in under 48 hours' },
-  { value: '1.7M', label: 'views on the launch post' },
-  { value: '1M', label: 'views on the dress reveal' },
   { value: '25K+', label: 'website visitors' },
 ];
 
@@ -38,20 +37,19 @@ export default function Token2049() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
           <motion.div {...reveal}>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.35em]">case study</p>
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.35em]">case study</p>
             <h2 className="font-display mt-4 text-5xl leading-[1.05] sm:text-7xl">
               I TURNED MY DRESS INTO A BILLBOARD
             </h2>
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-black/80 sm:text-base">
-              I sold 13 ad spots on my dress and wore the logos to TOKEN2049 Singapore. Sold out. I built the
-              auction website myself too.
+              I sold 13 ad spots on my dress and wore the logos to TOKEN2049 Singapore. Sold out.
             </p>
 
             <dl className="mt-8 grid grid-cols-2 gap-4">
               {stats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse justify-end rounded-2xl bg-black p-5">
-                  <dt className="mt-1 text-[11px] font-semibold uppercase tracking-widest text-neutral-400">{s.label}</dt>
-                  <dd className="font-display text-3xl text-[#f5a3c7] sm:text-4xl">{s.value}</dd>
+                <div key={s.label} className={`flex flex-col-reverse justify-end rounded-2xl bg-black p-5 ${s.big ? 'col-span-2' : ''}`}>
+                  <dt className="mt-1 text-[0.6875rem] font-semibold uppercase tracking-widest text-neutral-400">{s.label}</dt>
+                  <dd className={`font-display text-[#f5a3c7] ${s.big ? 'text-6xl sm:text-8xl' : 'text-3xl sm:text-4xl'}`}>{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -64,30 +62,32 @@ export default function Token2049() {
             >
               SEE THE LAUNCH POST <ArrowUpRight size={14} />
             </a>
-
-            <div className="mt-10">
-              <h3 className="font-display text-2xl ">DRESS SPONSORS</h3>
-              <ul className="mt-4 flex flex-wrap gap-2.5">
-                {sponsors.map((s) => (
-                  <li key={s.name}>
-                    <a
-                      href={s.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-block rounded-full border-2 border-black px-4 py-2 text-xs font-bold transition-colors hover:bg-black hover:text-white"
-                    >
-                      {s.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </motion.div>
 
-          <div className="mx-auto w-full max-w-[550px] overflow-hidden rounded-2xl border-2 border-black bg-black">
-            <VideoPlayer id="2108788766920032712" ratio="aspect-video" client="TOKEN2049" videoOnly />
+          <div className="mx-auto w-full max-w-[560px] overflow-hidden rounded-2xl border-2 border-black bg-black">
+            <VideoPlayer id="2108788766920032712" ratio="aspect-video" client="TOKEN2049" />
           </div>
         </div>
+
+        <motion.div {...reveal} className="mt-14">
+          <h3 className="font-display text-2xl">DRESS SPONSORS</h3>
+          <div className="-mx-6 mt-4 overflow-x-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <ul className="flex w-max min-w-full justify-between gap-2">
+              {sponsors.map((s) => (
+                <li key={s.name}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block whitespace-nowrap rounded-full border-2 border-black px-3.5 py-2 text-xs font-bold transition-colors hover:bg-black hover:text-white"
+                  >
+                    {s.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

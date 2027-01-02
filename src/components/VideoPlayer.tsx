@@ -22,7 +22,7 @@ function loadTwttr() {
   return twttr;
 }
 
-export default function VideoPlayer({ id, ratio, thumb, client, videoOnly }: { id: string; ratio: string; thumb?: string; client: string; videoOnly?: boolean }) {
+export default function VideoPlayer({ id, ratio, thumb, client }: { id: string; ratio: string; thumb?: string; client: string }) {
   const box = useRef<HTMLDivElement>(null);
   const slot = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
@@ -39,7 +39,7 @@ export default function VideoPlayer({ id, ratio, thumb, client, videoOnly }: { i
           .then((t) => {
             if (!live) return undefined;
             el.replaceChildren();
-            return t.widgets.createTweet(id, el, { theme: 'dark', conversation: 'none', dnt: true, align: 'center', ...(videoOnly && { mediaMaxWidth: 560 }) });
+            return t.widgets.createTweet(id, el, { theme: 'dark', conversation: 'none', dnt: true, align: 'center', mediaMaxWidth: 560 });
           })
           .then((tweet) => live && setState(tweet ? 'ready' : 'failed'))
           .catch(() => live && setState('failed'));
@@ -51,7 +51,7 @@ export default function VideoPlayer({ id, ratio, thumb, client, videoOnly }: { i
       live = false;
       io.disconnect();
     };
-  }, [id, videoOnly]);
+  }, [id]);
 
   const poster = (
     <>

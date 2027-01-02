@@ -25,7 +25,7 @@ export default function Contact() {
           {services.map((s) => (
             <span
               key={s}
-              className="inline-flex items-center justify-center rounded-full border-2 border-black px-5 py-2 text-[11px] font-bold tracking-widest text-black"
+              className="inline-flex items-center justify-center rounded-full border-2 border-black px-5 py-2 text-[0.6875rem] font-bold tracking-widest text-black"
             >
               {s.toUpperCase()}
             </span>

@@ -37,7 +37,7 @@ export default function Brands() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="text-center text-[11px] font-semibold uppercase tracking-[0.35em] text-[#f5a3c7]"
+        className="text-center text-[0.6875rem] font-semibold uppercase tracking-[0.35em] text-[#f5a3c7]"
       >
         brands i've worked with
       </motion.p>
@@ -58,7 +58,7 @@ export default function Brands() {
                   loading="lazy"
                 />
               </div>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
+              <span className="text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-white/50">
                 {brand.name}
               </span>
             </div>

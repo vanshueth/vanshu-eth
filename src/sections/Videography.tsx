@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
-import { Eye } from 'lucide-react';
+import { ArrowUpRight, Eye } from 'lucide-react';
 import VideoPlayer from '@/components/VideoPlayer';
+import { X_URL } from '@/lib/links';
 
 const videos: { id: string; client: string; views?: string; note: string; ratio: string; thumb?: string }[] = [
   { id: '2072946638734459047', client: 'BULLPEN', views: '86.6K', note: 'how to get eligible for the $ANSEM airdrop', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2072944947318439936/img/XZyOXKJQi1daSPH1.jpg' },
@@ -34,27 +35,46 @@ export default function Videography() {
           </p>
         </motion.div>
 
+        {/* three stacked columns on desktop so tall videos leave no gaps; original order on phones */}
         <div className="grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {videos.map((v, i) => (
+          {[0, 1, 2].map((col) => (
+            <div key={col} className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-8">
+              {videos.map((v, i) => i % 3 === col && (
             <motion.div
               key={v.id}
+              style={{ order: i }}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: (i % 3) * 0.12 }}
-              className="overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 p-3"
+              className="min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 p-3"
             >
               <div className="px-2 pb-4 pt-1">
                 <div className="font-display text-xl tracking-wide text-white">{v.client}</div>
                 <div className="mt-1 text-xs text-neutral-500">{v.note}</div>
-                {v.views && (
-                  <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-neutral-400">
-                    <Eye size={13} className="text-[#f5a3c7]" /> {v.views} views
-                  </div>
-                )}
+                <div className="mt-3 flex items-center justify-between gap-3 text-xs font-semibold text-neutral-400">
+                  {v.views && (
+                    <span className="flex items-center gap-1.5">
+                      <Eye size={13} className="text-[#f5a3c7]" /> {v.views} views
+                    </span>
+                  )}
+                  <a
+                    href={`${X_URL}/status/${v.id}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Watch ${v.client} on X`}
+                    className="flex items-center gap-1 text-[#f5a3c7] hover:underline"
+                  >
+                    Watch on X <ArrowUpRight size={13} />
+                  </a>
+                </div>
               </div>
-              <VideoPlayer id={v.id} ratio={v.ratio} thumb={v.thumb} client={v.client} />
+              <div className="overflow-hidden rounded-xl">
+                <VideoPlayer id={v.id} ratio={v.ratio} thumb={v.thumb} client={v.client} />
+              </div>
             </motion.div>
+              ))}
+            </div>
           ))}
         </div>
       </div>

@@ -16,7 +16,7 @@ export default function WhoAmI() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center text-[11px] font-semibold uppercase tracking-[0.35em] text-[#f5a3c7]"
+          className="text-center text-[0.6875rem] font-semibold uppercase tracking-[0.35em] text-[#f5a3c7]"
         >
           the creator behind the timeline
         </motion.p>
@@ -72,7 +72,7 @@ export default function WhoAmI() {
                 {stats.map((s) => (
                   <div key={s.label}>
                     <div className="font-display text-3xl text-[#f5a3c7]">{s.value}</div>
-                    <div className="text-[11px] font-semibold uppercase tracking-widest text-neutral-500">
+                    <div className="text-[0.6875rem] font-semibold uppercase tracking-widest text-neutral-500">
                       {s.label}
                     </div>
                   </div>

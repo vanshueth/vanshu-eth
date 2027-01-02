@@ -36,7 +36,7 @@ export default function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className="text-[11px] font-semibold tracking-[0.2em] text-neutral-300 transition-colors hover:text-[#f5a3c7]"
+              className="text-[0.6875rem] font-semibold tracking-[0.2em] text-neutral-300 transition-colors hover:text-[#f5a3c7]"
             >
               {l.label}
             </a>
@@ -45,7 +45,7 @@ export default function Nav() {
             href={X_URL}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full bg-pink-brand px-5 py-2 text-[11px] font-bold tracking-widest text-black transition-transform hover:scale-105"
+            className="rounded-full bg-pink-brand px-5 py-2 text-[0.6875rem] font-bold tracking-widest text-black transition-transform hover:scale-105"
           >
             FOLLOW
           </a>

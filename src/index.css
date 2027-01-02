@@ -92,3 +92,8 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; }
 }
+
+/* Scale the whole layout up on screens wider than 1280px so it always fills the page */
+html {
+  font-size: max(100%, min(1.25vw, 2.4vh, 24px));
+}

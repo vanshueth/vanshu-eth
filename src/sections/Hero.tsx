@@ -27,7 +27,7 @@ function DuotonePanel({ className }: { className: string }) {
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-black pt-16">
-      <div className="relative mx-auto flex min-h-[92vh] max-w-7xl items-center justify-center px-6">
+      <div className="relative flex min-h-[92vh] items-center justify-center px-6">
         {/* red duotone background panels */}
         <div className="absolute inset-0 hidden grid-cols-3 gap-1 opacity-80 md:grid">
           <div className="relative"><DuotonePanel className="h-full w-full" /></div>
@@ -90,7 +90,7 @@ export default function Hero() {
           <h1 className="font-display text-3xl leading-tight sm:text-4xl">
             Vanshika, crypto UGC creator for web3 brands
           </h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-neutral-200 sm:text-base">
+          <p className="mx-auto mt-3 max-w-3xl text-balance text-sm leading-relaxed text-neutral-200 sm:text-base">
             I write, shoot and edit videos and tweets for crypto projects. 12 videos, 265K+ views.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">

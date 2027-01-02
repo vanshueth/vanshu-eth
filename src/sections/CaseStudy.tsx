@@ -77,7 +77,7 @@ export default function CaseStudy() {
                 <t.icon size={24} />
               </div>
               <div className="font-display text-5xl text-[#f5a3c7]">{t.value}</div>
-              <div className="mt-2 text-[11px] font-semibold uppercase tracking-widest text-neutral-500">
+              <div className="mt-2 text-[0.6875rem] font-semibold uppercase tracking-widest text-neutral-500">
                 {t.label}
               </div>
             </motion.div>
