@@ -36,8 +36,8 @@ export default function Token2049() {
   return (
     <section id="token2049" className="border-y-2 border-black bg-pink-brand py-24 text-black">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="grid items-start gap-12 lg:grid-cols-[1.15fr_1fr]">
-          <motion.div {...reveal} className="lg:sticky lg:top-24">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
+          <motion.div {...reveal}>
             <p className="text-[11px] font-semibold uppercase tracking-[0.35em]">case study</p>
             <h2 className="font-display mt-4 text-5xl leading-[1.05] sm:text-7xl">
               I TURNED MY DRESS INTO A BILLBOARD
@@ -84,8 +84,8 @@ export default function Token2049() {
             </div>
           </motion.div>
 
-          <div className="mx-auto w-full max-w-[550px] rounded-2xl bg-neutral-950 p-3">
-            <VideoPlayer id="2108788766920032712" ratio="aspect-video" client="TOKEN2049" />
+          <div className="mx-auto w-full max-w-[550px] overflow-hidden rounded-2xl border-2 border-black bg-black">
+            <VideoPlayer id="2108788766920032712" ratio="aspect-video" client="TOKEN2049" videoOnly />
           </div>
         </div>
       </div>

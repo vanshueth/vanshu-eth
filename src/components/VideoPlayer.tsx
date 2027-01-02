@@ -5,7 +5,7 @@ import { X_URL } from '@/lib/links';
 type Twttr = {
   ready: (cb: (t: Twttr) => void) => void;
   widgets: {
-    createTweet: (id: string, el: HTMLElement, opts: Record<string, string | boolean>) => Promise<HTMLElement | undefined>;
+    createTweet: (id: string, el: HTMLElement, opts: Record<string, string | number | boolean>) => Promise<HTMLElement | undefined>;
   };
 };
 
@@ -22,7 +22,7 @@ function loadTwttr() {
   return twttr;
 }
 
-export default function VideoPlayer({ id, ratio, thumb, client }: { id: string; ratio: string; thumb?: string; client: string }) {
+export default function VideoPlayer({ id, ratio, thumb, client, videoOnly }: { id: string; ratio: string; thumb?: string; client: string; videoOnly?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const slot = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
@@ -39,7 +39,7 @@ export default function VideoPlayer({ id, ratio, thumb, client }: { id: string; 
           .then((t) => {
             if (!live) return undefined;
             el.replaceChildren();
-            return t.widgets.createTweet(id, el, { theme: 'dark', conversation: 'none', dnt: true, align: 'center' });
+            return t.widgets.createTweet(id, el, { theme: 'dark', conversation: 'none', dnt: true, align: 'center', ...(videoOnly && { mediaMaxWidth: 560 }) });
           })
           .then((tweet) => live && setState(tweet ? 'ready' : 'failed'))
           .catch(() => live && setState('failed'));
@@ -51,7 +51,7 @@ export default function VideoPlayer({ id, ratio, thumb, client }: { id: string; 
       live = false;
       io.disconnect();
     };
-  }, [id]);
+  }, [id, videoOnly]);
 
   const poster = (
     <>

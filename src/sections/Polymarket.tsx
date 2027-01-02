@@ -30,6 +30,42 @@ const tweets = [
     views: '43,556', likes: '293', reposts: '5', replies: '77', bookmarks: '32',
     url: 'https://x.com/vanshu/status/1983420684949958690',
   },
+  {
+    date: '24 Oct 2025',
+    text: '"locked in Polymarket supercycle" meme',
+    views: '23,698', likes: '317', reposts: '8', replies: '43', bookmarks: '46',
+    url: 'https://x.com/vanshu/status/1981773921235218666',
+  },
+  {
+    date: '9 Nov 2025',
+    text: 'Lost the Polymarket badge, got a new pink one',
+    views: '18,527', likes: '239', reposts: '2', replies: '97', bookmarks: '5',
+    url: 'https://x.com/vanshu/status/1987378374743146697',
+  },
+  {
+    date: '16 Oct 2025',
+    text: 'crime not being on @polymarket',
+    views: '15,903', likes: '197', reposts: '5', replies: '60', bookmarks: '18',
+    url: 'https://x.com/vanshu/status/1978731619058921848',
+  },
+  {
+    date: '18 Apr 2026',
+    text: 'Quote-tweet about 2026 trading research that includes Polymarket',
+    views: '10,959', likes: '107', reposts: '3', replies: '22', bookmarks: '81',
+    url: 'https://x.com/vanshu/status/2045518827757371901',
+  },
+  {
+    date: '10 Jun 2026',
+    text: 'Long post comparing Kalshi vs Polymarket after India\u2019s ban',
+    views: '10,129', likes: '95', reposts: '2', replies: '20', bookmarks: '4',
+    url: 'https://x.com/vanshu/status/2064611313666711814',
+  },
+  {
+    date: '1 Nov 2025',
+    text: 'Halloween post calling out "another polymarket trader"',
+    views: '8,504', likes: '135', reposts: '3', replies: '43', bookmarks: '6',
+    url: 'https://x.com/vanshu/status/1984607274590224538',
+  },
 ];
 
 function TweetCard({ t, i }: { t: (typeof tweets)[number]; i: number }) {
