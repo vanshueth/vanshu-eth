@@ -91,8 +91,8 @@ export default function Hero() {
             Vanshika, crypto video creator for web3 brands
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-neutral-200 sm:text-base">
-            I write, shoot and edit videos and tweets that get your project real visibility. 9 brand
-            videos, 216K+ views.
+            I write, shoot and edit videos and tweets that get your project real visibility. 11 brand
+            videos, 225K+ views.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <a

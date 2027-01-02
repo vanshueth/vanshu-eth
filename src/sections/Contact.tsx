@@ -1,15 +1,15 @@
 import { motion } from 'framer-motion';
-import { Twitter, ArrowUpRight, Send } from 'lucide-react';
-import { TG_URL, X_URL } from '@/lib/links';
+import { Twitter, ArrowUpRight, Mail, Send } from 'lucide-react';
+import { EMAIL, TG_URL, X_URL } from '@/lib/links';
 
-const services = ['sponsored tweets', 'unboxings', 'walkthroughs', 'monthly packages'];
+const services = ['sponsored tweets', 'unboxings', 'walkthroughs', 'event coverage', 'monthly packages'];
 
 export default function Contact() {
   return (
     <section id="contact" className="border-t-2 border-black bg-pink-brand py-24">
       <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ y: 40 }}
+        whileInView={{ y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
         className="mx-auto max-w-4xl px-6 text-center"
@@ -53,7 +53,16 @@ export default function Contact() {
           >
             <Send size={15} /> DM ON TG <ArrowUpRight size={14} />
           </a>
+          <a
+            href={`mailto:${EMAIL}?subject=${encodeURIComponent('Collab with Vanshika')}`}
+            className="flex items-center gap-2 rounded-full bg-black px-8 py-4 text-xs font-bold tracking-widest text-white transition-transform hover:scale-105"
+          >
+            <Mail size={15} /> EMAIL ME <ArrowUpRight size={14} />
+          </a>
         </div>
+        <p className="mt-5 text-sm font-semibold text-black">
+          <a href={`mailto:${EMAIL}`} className="underline underline-offset-4">{EMAIL}</a>
+        </p>
       </motion.div>
     </section>
   );

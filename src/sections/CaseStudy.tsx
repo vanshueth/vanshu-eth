@@ -9,6 +9,11 @@ import fluton from '@/assets/brands/fluton.webp';
 import polymarket from '@/assets/brands/polymarket.webp';
 import flap from '@/assets/brands/flapdotsh.webp';
 import bullpen from '@/assets/brands/bullpen.webp';
+import reroll from '@/assets/brands/reroll.webp';
+import amical from '@/assets/brands/amical.webp';
+import senpi from '@/assets/brands/senpi.webp';
+import truenorth from '@/assets/brands/truenorth.webp';
+import okara from '@/assets/brands/okara.webp';
 
 const videos = [
   { client: 'Cake Wallet', logo: cakeWallet, note: 'wallet promo', views: '27.6K', engagement: '414' },
@@ -20,12 +25,20 @@ const videos = [
   { client: 'Fluton', logo: fluton, note: 'brand promo', views: '8,950', engagement: '200' },
   { client: 'Bullpen', logo: bullpen, note: 'how to get eligible for the $ANSEM airdrop', views: '86.6K', engagement: '443' },
   { client: 'Polymarket', logo: polymarket, note: 'polymarket airdrop unboxing', views: '30K', engagement: '337' },
+  { client: 'Reroll', logo: reroll, note: 'trying the new HyperEVM packs', views: '4,678', engagement: '99' },
+  { client: 'Amical', logo: amical, note: 'typing vs talking, side by side', views: '4,067', engagement: '56' },
+];
+
+const posts = [
+  { client: 'Senpi', logo: senpi, note: 'AI quant that scores any Hyperliquid wallet', views: '7,435', url: `${X_URL}/status/2103028576786227270` },
+  { client: 'TrueNorth', logo: truenorth, note: 'Lighter trading launch and $50K $LIT competition', views: '6,962', url: `${X_URL}/status/2108016953113936042` },
+  { client: 'Okara', logo: okara, note: 'Okara MCP launch', views: '4,150', url: `${X_URL}/status/2122354226831708632` },
 ];
 
 const totals = [
-  { icon: Clapperboard, value: '9', label: 'featured brand videos' },
-  { icon: Eye, value: '216K+', label: 'total views generated' },
-  { icon: HeartHandshake, value: '2.6K+', label: 'total engagement' },
+  { icon: Clapperboard, value: '11', label: 'featured brand videos' },
+  { icon: Eye, value: '225K+', label: 'total views generated' },
+  { icon: HeartHandshake, value: '2.7K+', label: 'total engagement' },
 ];
 
 export default function CaseStudy() {
@@ -110,6 +123,29 @@ export default function CaseStudy() {
             </div>
           ))}
         </motion.div>
+
+        {/* sponsored posts */}
+        <h3 className="font-display mt-16 text-3xl text-black sm:text-4xl">SPONSORED POSTS</h3>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {posts.map((p) => (
+            <a
+              key={p.client}
+              href={p.url}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-start gap-4 rounded-2xl border-2 border-black p-5 transition-all hover:-translate-y-1 hover:shadow-[8px_8px_0_#f5a3c7]"
+            >
+              <img src={p.logo} alt={`${p.client} logo`} loading="lazy" width={44} height={44} className="h-11 w-11 shrink-0 rounded-full border border-black/10 object-cover" />
+              <div>
+                <div className="font-display text-xl tracking-wide">{p.client}</div>
+                <div className="mt-0.5 text-xs text-neutral-500">{p.note}</div>
+                <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-neutral-600">
+                  <Eye size={14} className="text-[#f5a3c7]" /> {p.views} views
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
 
         <motion.div
           initial={{ opacity: 0 }}

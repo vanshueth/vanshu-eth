@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Eye, HeartHandshake } from 'lucide-react';
-import { X_URL } from '@/lib/links';
+import VideoPlayer from '@/components/VideoPlayer';
 
-const videos = [
+const videos: { id: string; client: string; views: string; engagement: string; note: string; ratio: string; thumb?: string }[] = [
   { id: '2033939146675556733', client: 'CAKE WALLET', views: '27.6K', engagement: '414', note: 'wallet promo', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2033939037141311488/img/U-XKylWRvzN_Z_VQ.jpg' },
   { id: '2049729795521663236', client: 'FHENIX VAULT', views: '15.6K', engagement: '289', note: 'vibe coded using fhenix coFHE tech and claude', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2049727811167100928/img/o1CG5wuDXy_uQAUc.jpg' },
   { id: '2077419536329154699', client: 'TANGEM RING', views: '12.6K', engagement: '205', note: 'hardware wallet', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2077414535942787072/img/GkZXVKXJJhH6WOnn.jpg' },
@@ -13,94 +12,9 @@ const videos = [
   { id: '2026264585968439367', client: 'FLUTON', views: '8,950', engagement: '200', note: 'brand promo', ratio: 'aspect-[9/16]', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2026264044689412097/img/HPygeQPG5VH7mUJd.jpg' },
   { id: '2072946638734459047', client: 'BULLPEN', views: '86.6K', engagement: '443', note: 'how to get eligible for the $ANSEM airdrop', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2072944947318439936/img/XZyOXKJQi1daSPH1.jpg' },
   { id: '1984248043999277164', client: 'POLYMARKET', views: '30K', engagement: '337', note: 'polymarket airdrop unboxing', ratio: 'aspect-[9/16]', thumb: 'https://pbs.twimg.com/media/G4l0gvNbwAAV0I9.jpg' },
+  { id: '2133467158395162830', client: 'REROLL', views: '4,678', engagement: '99', note: 'trying the new HyperEVM packs', ratio: 'aspect-video' },
+  { id: '2130673560880558362', client: 'AMICAL', views: '4,067', engagement: '56', note: 'typing vs talking, side by side', ratio: 'aspect-video' },
 ];
-
-// X's official post embed: the video plays in place on the first click.
-type Twttr = {
-  ready: (cb: (t: Twttr) => void) => void;
-  widgets: {
-    createTweet: (id: string, el: HTMLElement, opts: Record<string, string | boolean>) => Promise<HTMLElement | undefined>;
-  };
-};
-
-let twttr: Promise<Twttr> | undefined;
-function loadTwttr() {
-  twttr ??= new Promise<Twttr>((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = 'https://platform.twitter.com/widgets.js';
-    script.async = true;
-    script.onload = () => (window as unknown as { twttr: Twttr }).twttr.ready(resolve);
-    script.onerror = reject;
-    document.head.appendChild(script);
-  });
-  return twttr;
-}
-
-function VideoPlayer({ id, ratio, thumb, client }: { id: string; ratio: string; thumb: string; client: string }) {
-  const box = useRef<HTMLDivElement>(null);
-  const slot = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
-  const [thumbError, setThumbError] = useState(false);
-
-  useEffect(() => {
-    const el = slot.current!;
-    let live = true;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io.disconnect();
-        loadTwttr()
-          .then((t) => {
-            if (!live) return undefined;
-            el.replaceChildren();
-            return t.widgets.createTweet(id, el, { theme: 'dark', conversation: 'none', dnt: true, align: 'center' });
-          })
-          .then((tweet) => live && setState(tweet ? 'ready' : 'failed'))
-          .catch(() => live && setState('failed'));
-      },
-      { rootMargin: '600px' },
-    );
-    io.observe(box.current!);
-    return () => {
-      live = false;
-      io.disconnect();
-    };
-  }, [id]);
-
-  const poster = (
-    <>
-      {thumbError ? (
-        <span className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-950 font-display text-2xl tracking-wide text-neutral-600">
-          {client}
-        </span>
-      ) : (
-        <img
-          src={thumb}
-          alt={`${client} video thumbnail`}
-          loading="lazy"
-          onError={() => setThumbError(true)}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      )}
-      <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-xs font-bold tracking-widest text-white">
-        {state === 'failed' ? 'WATCH ON X' : 'LOADING VIDEO'}
-      </span>
-    </>
-  );
-  const posterClass = `relative block ${ratio} w-full overflow-hidden rounded-xl bg-neutral-900`;
-
-  return (
-    <div ref={box}>
-      {state === 'loading' && <div className={posterClass}>{poster}</div>}
-      {state === 'failed' && (
-        <a href={`${X_URL}/status/${id}`} target="_blank" rel="noreferrer" className={posterClass}>
-          {poster}
-        </a>
-      )}
-      <div ref={slot} className={state === 'ready' ? '[&>*]:!my-0' : 'h-0 overflow-hidden'} />
-    </div>
-  );
-}
 
 export default function Videography() {
   return (

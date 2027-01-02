@@ -4,6 +4,7 @@ import { X_URL } from '@/lib/links';
 
 const links = [
   { label: 'WHO AM I', href: '#who' },
+  { label: 'TOKEN2049', href: '#token2049' },
   { label: 'VIDEO CONTENT', href: '#videos' },
   { label: 'PROOF OF WORK', href: '#case' },
   { label: 'CONTACT', href: '#contact' },
