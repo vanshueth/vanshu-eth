@@ -12,6 +12,8 @@ import amical from '@/assets/brands/amical.webp';
 import senpi from '@/assets/brands/senpi.webp';
 import truenorth from '@/assets/brands/truenorth.webp';
 import okara from '@/assets/brands/okara.webp';
+import epochal from '@/assets/brands/epochal.webp';
+import tinyQuant from '@/assets/brands/tiny-quant.webp';
 
 const brands = [
   { name: 'Cake Wallet', logo: cakeWallet },
@@ -26,6 +28,8 @@ const brands = [
   { name: 'TrueNorth', logo: truenorth },
   { name: 'Okara', logo: okara },
   { name: 'Amical', logo: amical },
+  { name: 'Epochal', logo: epochal },
+  { name: 'Tiny Quant', logo: tinyQuant },
   { name: 'Reroll', logo: reroll },
 ];
 

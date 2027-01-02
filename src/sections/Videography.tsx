@@ -15,7 +15,6 @@ const videos: { id: string; client: string; views?: string; note: string; ratio:
   { id: '2073742340645421497', client: 'BASE APP', views: '10.4K', note: 'how base is an all in one app', ratio: 'aspect-video', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2073740738878406656/img/N51oZoJC6rbBaD5r.jpg' },
   { id: '2026264585968439367', client: 'FLUTON', note: 'brand promo', ratio: 'aspect-[9/16]', thumb: 'https://pbs.twimg.com/amplify_video_thumb/2026264044689412097/img/HPygeQPG5VH7mUJd.jpg' },
   { id: '2133467158395162830', client: 'REROLL', note: 'trying the new HyperEVM packs', ratio: 'aspect-video' },
-  { id: '2130673560880558362', client: 'AMICAL', note: 'typing vs talking, side by side', ratio: 'aspect-video' },
 ];
 
 export default function Videography() {

@@ -91,7 +91,7 @@ export default function Hero() {
             Vanshika, crypto UGC creator for web3 brands
           </h1>
           <p className="mx-auto mt-3 max-w-3xl text-balance text-sm leading-relaxed text-neutral-200 sm:text-base">
-            I write, shoot and edit videos and tweets for crypto projects. 12 videos, 265K+ views.
+            I write, shoot and edit videos and tweets for crypto projects. 11 videos, 260K+ views.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <a

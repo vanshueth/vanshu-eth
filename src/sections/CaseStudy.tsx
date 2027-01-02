@@ -14,6 +14,8 @@ import amical from '@/assets/brands/amical.webp';
 import senpi from '@/assets/brands/senpi.webp';
 import truenorth from '@/assets/brands/truenorth.webp';
 import okara from '@/assets/brands/okara.webp';
+import epochal from '@/assets/brands/epochal.webp';
+import tinyQuant from '@/assets/brands/tiny-quant.webp';
 
 const videos = [
   { id: '2033939146675556733', client: 'Cake Wallet', logo: cakeWallet, note: 'wallet promo', views: '27.6K', engagement: '414' },
@@ -27,18 +29,20 @@ const videos = [
   { id: '1984248043999277164', client: 'Polymarket', logo: polymarket, note: 'polymarket airdrop unboxing', views: '30K', engagement: '337' },
   { id: '2110745325942276475', client: 'Polymarket Singapore', logo: polymarket, note: 'event coverage', views: '40K', engagement: '306' },
   { id: '2133467158395162830', client: 'Reroll', logo: reroll, note: 'trying the new HyperEVM packs', views: '4,678', engagement: '99' },
-  { id: '2130673560880558362', client: 'Amical', logo: amical, note: 'typing vs talking, side by side', views: '4,067', engagement: '56' },
 ];
 
 const posts = [
+  { client: 'Tiny Quant', logo: tinyQuant, note: 'the AI that trained its own model', views: '11.2K', url: `${X_URL}/status/2127849522407899344` },
+  { client: 'Epochal', logo: epochal, note: 'live search for AI agents', views: '9,649', url: `${X_URL}/status/2128837087466238210` },
   { client: 'Senpi', logo: senpi, note: 'AI quant that scores any Hyperliquid wallet', views: '7,435', url: `${X_URL}/status/2103028576786227270` },
   { client: 'TrueNorth', logo: truenorth, note: 'Lighter trading launch and $50K $LIT competition', views: '6,962', url: `${X_URL}/status/2108016953113936042` },
   { client: 'Okara', logo: okara, note: 'Okara MCP launch', views: '4,150', url: `${X_URL}/status/2122354226831708632` },
+  { client: 'Amical', logo: amical, note: 'typing vs talking, side by side', views: '4,067', url: `${X_URL}/status/2130673560880558362` },
 ];
 
 const totals = [
-  { icon: Clapperboard, value: '12', label: 'featured videos' },
-  { icon: Eye, value: '265K+', label: 'total views generated' },
+  { icon: Clapperboard, value: '11', label: 'featured videos' },
+  { icon: Eye, value: '260K+', label: 'total views generated' },
   { icon: HeartHandshake, value: '3K+', label: 'total engagement' },
 ];
 
@@ -130,7 +134,7 @@ export default function CaseStudy() {
 
         {/* sponsored posts */}
         <h3 className="font-display mt-16 text-3xl text-black sm:text-4xl">SPONSORED POSTS</h3>
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => (
             <a
               key={p.client}
