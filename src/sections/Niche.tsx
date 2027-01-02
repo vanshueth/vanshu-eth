@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import portrait from '@/assets/vanshika_stool.webp';
 
-const niches = ['DeFi', 'Wallets', 'Hardware', 'L2s', 'Privacy', 'Memes'];
+const niches = ['DeFi', 'Trading', 'Prediction markets', 'AI', 'Wallets', 'Hardware', 'L2s', 'Privacy', 'Memes'];
 
 export default function Niche() {
   return (
@@ -30,13 +30,7 @@ export default function Niche() {
         >
           <h2 className="font-display text-5xl text-[#f5a3c7] sm:text-7xl">MY NICHE</h2>
           <p className="mt-8 max-w-lg text-sm leading-relaxed text-neutral-300 sm:text-base">
-            As a crypto UGC creator, I bring an authentic and relatable perspective that connects
-            with a wide range of audiences, from first-time wallet users to full-time degens.
-          </p>
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-neutral-300 sm:text-base">
-            I&apos;ve partnered with brands across the ecosystem, from early-stage privacy projects
-            to established wallets and L2s, bringing the same level of creativity and
-            professionalism to every collaboration.
+            Crypto UGC for everyone from first-time wallet users to full-time degens.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Twitter, ArrowUpRight, Mail, Send } from 'lucide-react';
 import { EMAIL, TG_URL, X_URL } from '@/lib/links';
 
-const services = ['sponsored tweets', 'unboxings', 'walkthroughs', 'event coverage', 'monthly packages'];
+const services = ['sponsored tweets', 'unboxings', 'walkthroughs', 'event coverage', 'explainer series', 'monthly packages'];
 
 export default function Contact() {
   return (
@@ -31,10 +31,6 @@ export default function Contact() {
             </span>
           ))}
         </div>
-
-        <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-black/70 sm:text-base">
-          Plus an explainer series breaking your project down from basics to advanced, one video at a time.
-        </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <a

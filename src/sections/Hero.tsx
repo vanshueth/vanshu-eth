@@ -88,11 +88,10 @@ export default function Hero() {
         {/* who + what + next step, readable without scrolling */}
         <div className="absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black via-black/85 to-transparent px-6 pb-8 pt-24 text-center text-white">
           <h1 className="font-display text-3xl leading-tight sm:text-4xl">
-            Vanshika, crypto video creator for web3 brands
+            Vanshika, crypto UGC creator for web3 brands
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-neutral-200 sm:text-base">
-            I write, shoot and edit videos and tweets that get your project real visibility. 11 brand
-            videos, 225K+ views.
+            I write, shoot and edit videos and tweets for crypto projects. 12 videos, 265K+ views.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <a

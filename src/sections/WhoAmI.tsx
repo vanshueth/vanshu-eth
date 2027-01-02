@@ -64,17 +64,8 @@ export default function WhoAmI() {
               className="lg:-ml-16 lg:max-w-[540px]"
             >
               <p className="text-sm leading-relaxed text-neutral-300 sm:text-base">
-                I&apos;m the person who can actually give your project real visibility. I make video
-                content that hits, write banger tweets that make people stop scrolling, market projects
-                to a wider CT audience, and bring in thousands of leads (just like I did for Polymarket).
-                I help projects with content strategy, growth marketing, community building, and business
-                development. The kind of stuff that actually moves the needle instead of just looking
-                pretty on a pitch deck.
-              </p>
-              <p className="mt-5 text-sm leading-relaxed text-neutral-300 sm:text-base">
-                Whether it&apos;s turning your product into scroll-stopping content, running
-                high-converting campaigns, or opening doors to the right audiences, I know how to make
-                noise that converts.
+                I make video content that hits and write banger tweets that make people stop scrolling.
+                I help web3 projects with content strategy, growth marketing and community building.
               </p>
 
               <div className="mt-8 flex gap-8">
